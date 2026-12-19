@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asistente de conocimiento Riwi · Maquetado</title>
+<style>
+  :root{--bg:#f6f7fb;--card:#fff;--ink:#1c2033;--muted:#667085;--accent:#5b4cf0;--accent-soft:#ecebff;--warn:#fff4d6;--warn-ink:#7a5a00;--line:#e3e6ef}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);height:100vh;display:flex;flex-direction:column}
+  header{background:#12163a;color:#fff;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  header h1{font-size:18px;margin:0}
+  .user{display:flex;align-items:center;gap:8px;font-size:14px}
+  .avatar{width:30px;height:30px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font-weight:700}
+  .notice{background:var(--warn);color:var(--warn-ink);padding:8px 20px;font-size:14px;border-bottom:1px solid #f0dfa8}
+  main{flex:1;display:grid;grid-template-columns:240px 1fr;min-height:0}
+  aside{background:var(--card);border-right:1px solid var(--line);padding:14px;overflow:auto}
+  aside h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 8px}
+  .conv{padding:9px 10px;border-radius:8px;font-size:14px;cursor:pointer;margin-bottom:4px}
+  .conv.active,.conv:hover{background:var(--accent-soft)}
+  .new{width:100%;padding:9px;border:1px dashed var(--accent);background:none;color:var(--accent);border-radius:8px;font-weight:600;cursor:pointer;margin-bottom:14px}
+  .chat{display:flex;flex-direction:column;min-height:0}
+  #log{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:14px}
+  .msg{max-width:720px;padding:12px 14px;border-radius:12px;line-height:1.5;font-size:15px}
+  .msg.user{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:3px}
+  .msg.bot{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:3px}
+  .tag{display:inline-block;font-size:11px;font-weight:700;background:var(--accent-soft);color:var(--accent);padding:2px 7px;border-radius:999px;margin-bottom:6px}
+  .sources{margin-top:8px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:6px}
+  form{display:flex;gap:10px;padding:14px 20px;background:var(--card);border-top:1px solid var(--line)}
+  input[type=text]{flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px}
+  button.send{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:0 20px;font-weight:700;cursor:pointer}
+  .foot{font-size:12px;color:var(--muted);text-align:center;padding:6px 20px 10px;background:var(--card)}
+  @media(max-width:720px){main{grid-template-columns:1fr}aside{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🤖 Asistente de conocimiento Riwi</h1>
+  <div class="user"><span>Sesión de: <strong>Coder invitado</strong></span><div class="avatar">C</div></div>
+</header>
+<div class="notice" role="note">⚠️ Estás hablando con una <strong>inteligencia artificial</strong>, no con una persona. Puede equivocarse: verifica la información importante en las fuentes citadas.</div>
+<main>
+  <aside>
+    <button class="new" type="button">+ Nueva conversación</button>
+    <h2>Mis conversaciones</h2>
+    <div class="conv active">¿Qué es una API REST?</div>
+    <div class="conv">Diferencia entre SQL y NoSQL</div>
+    <div class="conv">Cómo usar Git en equipo</div>
+    <p style="font-size:12px;color:var(--muted);margin-top:18px">Cada persona ve solo su propio historial.</p>
+  </aside>
+  <section class="chat">
+    <div id="log" aria-live="polite">
+      <div class="msg bot"><span class="tag">IA</span><br>¡Hola! Soy el asistente de conocimiento de Riwi. Respondo con base en el material del curso y te muestro las fuentes. Si no tengo información, te lo diré.</div>
+      <div class="msg user">¿Qué es una API REST?</div>
+      <div class="msg bot"><span class="tag">IA</span><br>Una API REST es una forma de comunicar aplicaciones usando el protocolo HTTP y recursos identificados por URL (por ejemplo, <code>GET /usuarios/1</code>).
+        <div class="sources">Fuentes: Módulo Arquitectura &amp; Procesos · Semana 2</div></div>
+      <div class="msg user">¿Cuál es el salario promedio de un dev en Medellín?</div>
+      <div class="msg bot"><span class="tag">IA</span><br>No tengo una fuente confiable para ese dato, así que prefiero no darte una cifra inventada. Puedes consultarlo en portales de empleo o preguntar al equipo de empleabilidad.
+        <div class="sources">Fuentes: ninguna encontrada</div></div>
+    </div>
+    <form onsubmit="event.preventDefault()">
+      <input type="text" placeholder="Escribe tu pregunta…" aria-label="Escribe tu pregunta">
+      <button class="send" type="submit">Enviar</button>
+    </form>
+    <div class="foot">La IA puede cometer errores. No compartas contraseñas ni datos personales sensibles.</div>
+  </section>
+</main>
+</body>
+</html>
